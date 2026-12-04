@@ -67,6 +67,90 @@ ugly scrollbar to show all the time
   .pyos-sidenav__overview .fa-house {
     font-size: 0.875em;
   }
+
+  /*
+   * "On this page": the current page's headings, nested under its item.
+   * Smaller and muted so the page list stays the main level; a thin
+   * line ties them to the page above. PyData's scroll script marks the
+   * heading in view with .active.
+   */
+  .pyos-sidenav__page-toc {
+    margin: 0.25rem 0 0.5rem calc(0.75rem + max(3px, 0.1875rem, 0.12em));
+    padding-left: 0.75rem;
+    border-left: 1px solid var(--color-border);
+
+    ul {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    ul ul {
+      padding-left: 0.75rem;
+    }
+
+    /* .toc-entry adds specificity over PyData's .toc-entry a.nav-link,
+     * which pulls links 1rem left with a negative margin */
+    .toc-entry a.nav-link {
+      display: block;
+      margin-left: 0;
+      padding: 0.125rem 0;
+      font-size: 0.875rem;
+      color: var(--color-text-muted);
+      text-decoration: none;
+      box-shadow: none;
+
+      &:hover {
+        color: var(--color-brand);
+      }
+
+      &:focus-visible {
+        outline: max(3px, 0.1875rem) solid var(--color-brand);
+        outline-offset: 2px;
+        box-shadow: none;
+      }
+    }
+
+    .toc-entry a.nav-link.active {
+      color: var(--color-brand);
+      font-weight: 600;
+    }
+  }
+}
+
+/*
+ * "Edit on GitHub" and "Show Source" (primary_sidebar_end in
+ * theme.conf): a small, quiet footer under the page list.
+ */
+.bd-sidebar-primary .sidebar-primary-items__end {
+  .tocsection {
+    padding: 0;
+    border: 0;
+    font-size: 0.875rem;
+
+    a {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--color-text-muted);
+      text-decoration: none;
+
+      &:hover {
+        color: var(--color-brand);
+      }
+
+      &:focus-visible {
+        outline: max(3px, 0.1875rem) solid var(--color-brand);
+        outline-offset: 2px;
+      }
+    }
+  }
+
+  .sidebar-primary-item:first-child {
+    margin-top: 1rem;
+    border-top: 1px solid var(--color-border);
+    padding-top: 1rem;
+  }
 }
 
 /*

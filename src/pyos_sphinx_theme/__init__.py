@@ -4,6 +4,8 @@ import copy
 from datetime import datetime
 from pathlib import Path
 
+from bs4 import BeautifulSoup
+from markupsafe import Markup
 from pydata_sphinx_theme.utils import (
     config_provided_by_user,
     get_theme_options_dict,
@@ -194,6 +196,20 @@ def update_config(app):
     if "navbar_end" not in theme_options:
         theme_options["navbar_end"] = ["navbar-icon-links"]
 
+    # One sidebar, on the left. The page's headings ("On this page")
+    # are nested under the current page in sidebar-nav-bs.html, so
+    # PyData's right-hand sidebar is off. "Edit on GitHub" and "Show
+    # Source" sit at the bottom of the left sidebar, under the page list.
+    if "secondary_sidebar_items" not in theme_options:
+        theme_options["secondary_sidebar_items"] = []
+
+    if "primary_sidebar_end" not in theme_options:
+        theme_options["primary_sidebar_end"] = [
+            "edit-this-page",
+            "sourcelink",
+            "sidebar-ethical-ads",
+        ]
+
     # Social previews config
     social_cards = getattr(app.config, "ogp_social_cards", None) or {}
 
@@ -212,6 +228,45 @@ def update_config(app):
         social_cards["line_color"] = line_color
 
     app.config.ogp_social_cards = social_cards
+
+
+def build_sidebar_nav(toctree_html, overview_html, page_toc_html, toc_label):
+    """Build the left sidebar page list (templates/sidebar-nav-bs.html).
+
+    - Puts the section's Overview item first in PyData's page list, so
+      screen readers hear one list.
+    - Nests the current page's headings ("On this page") under the
+      current page's item. The nested nav keeps PyData's
+      ``pst-page-toc-nav`` id so PyData's script still highlights the
+      heading in view while scrolling.
+    """
+    soup = BeautifulSoup(str(toctree_html), "html.parser")
+    page_list = soup.find("ul", class_="bd-sidenav")
+    if page_list is None:
+        page_list = soup.new_tag("ul", attrs={"class": "nav bd-sidenav"})
+        soup.append(page_list)
+    page_list.insert(0, BeautifulSoup(str(overview_html), "html.parser"))
+
+    page_toc = BeautifulSoup(str(page_toc_html), "html.parser")
+    current_link = page_list.find("a", attrs={"aria-current": "page"})
+    if page_toc.find("a") and current_link is not None:
+        toc_nav = soup.new_tag(
+            "nav",
+            attrs={
+                "id": "pst-page-toc-nav",
+                "class": "page-toc pyos-sidenav__page-toc",
+                "aria-label": toc_label,
+            },
+        )
+        toc_nav.append(page_toc)
+        current_link.parent.append(toc_nav)
+
+    return Markup(str(soup))
+
+
+def add_template_helpers(app, pagename, templatename, context, doctree):
+    """Make the theme's Python helpers callable from its templates."""
+    context["pyos_sidebar_nav"] = build_sidebar_nav
 
 
 def activate_extensions(app, extensions):
@@ -244,6 +299,7 @@ def setup(app):
     app.add_html_theme("pyos_sphinx_theme", THEME_PATH)
     app.config.html_favicon = "https://www.pyopensci.org/images/favicon.ico"
     app.connect("builder-inited", update_config)
+    app.connect("html-page-context", add_template_helpers)
     app.config.templates_path.append(str(TEMPLATE_PATH))
     # app.connect("html-page-context", redirect_from_html_to_dirhtml)
     # app.add_css_file("static/styles/pyos-sphinx-theme.css")

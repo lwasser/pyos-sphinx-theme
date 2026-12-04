@@ -17,10 +17,11 @@ html_theme = "pyos_sphinx_theme"
 This will build the theme in directory `docs/_build/html`. You can then
 open `docs/_build/html/index.html` to see the theme in action.
 
-## See the theme in action
+
 
 ```{toctree}
 :maxdepth: 1
+:hidden: true
 
 use/showcase
 ```

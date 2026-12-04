@@ -16,7 +16,11 @@ extensions = [
     "myst_parser",
     "sphinx_design",
     "sphinxext.opengraph",
+    "sphinx.ext.todo",
 ]
+
+# Show {todo} boxes so the showcase page can display them.
+todo_include_todos = True
 
 ogp_site_url = "https://pyopensci.github.io/pyos-sphinx-theme/"
 
