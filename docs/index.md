@@ -13,5 +13,4 @@ Learn how to use and develop the theme, and explore examples of it in action.
 :hidden:
 use
 develop
-showcase
 ```

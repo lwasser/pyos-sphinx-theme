@@ -72,7 +72,7 @@ A plain Markdown table still picks up the shared border and padding:
 
 ## Images
 
-```{figure} _static/images/pyopensci-logo-package-guide.png
+```{figure} /_static/images/pyopensci-logo-package-guide.png
 ---
 name: pyopensci-logo-package-guide
 width: 80%
