@@ -7,3 +7,103 @@ ugly scrollbar to show all the time
   margin-bottom: unset;
   margin-top: unset;
 }
+
+/*
+ * Narrower left sidebar on desktop. PyData uses 25% of the page,
+ * which leaves a wide empty column for a short page list. Overrides
+ * PyData's own variable, so the collapse button (.pst-squeeze) still
+ * shrinks it.
+ */
+.bd-sidebar-primary {
+  @media (min-width: $breakpoint-md-lg) {
+    --pst-sidebar-primary-width: min(25%, 16rem);
+  }
+}
+
+/*
+ * Section page list (templates/sidebar-nav-bs.html).
+ * Every page link is the same size. The current page gets bold purple
+ * text and a purple bar on its left, the vertical twin of the purple
+ * underline on the current tab in the white docs bar.
+ */
+.pyos-sidenav {
+  /* "In this section" label: look comes from .pyos-docs-nav__label.
+   * PyData's .bd-links__title sets a bigger size; keep the label's. */
+  .bd-links__title.pyos-docs-nav__label {
+    font-size: 0.875rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .bd-sidenav > li.toctree-l1 > a {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.25rem 0.75rem;
+    color: var(--color-text);
+    text-decoration: none;
+    /* Reserve the bar's space so the active state doesn't shift text */
+    border-left: max(3px, 0.1875rem, 0.12em) solid transparent;
+    box-shadow: none;
+
+    &:hover {
+      color: var(--color-brand);
+      border-left-color: var(--color-brand-tint);
+    }
+
+    &:focus-visible {
+      outline: max(3px, 0.1875rem) solid var(--color-brand);
+      outline-offset: 2px;
+      box-shadow: none;
+    }
+  }
+
+  .bd-sidenav > li.toctree-l1.active > a {
+    color: var(--color-brand);
+    font-weight: 600;
+    border-left-color: var(--color-brand);
+  }
+
+  /* House icon on the Overview item */
+  .pyos-sidenav__overview .fa-house {
+    font-size: 0.875em;
+  }
+}
+
+/*
+ * Collapse sidebar button (PyData's sidebar-collapse.html): show the
+ * icon only, muted. The "Collapse sidebar" text appears beside it on
+ * hover or keyboard focus, and screen readers always hear it.
+ */
+.bd-sidebar-primary:not(.pst-squeeze) #pst-collapse-sidebar-button {
+  .pst-icon {
+    color: var(--color-text-muted);
+  }
+
+  .pst-collapse-sidebar-label {
+    font-size: 0.875rem;
+    color: var(--color-text-muted);
+    text-decoration: none;
+    opacity: 0;
+  }
+
+  &:hover,
+  &:focus-visible {
+    .pst-icon,
+    .pst-collapse-sidebar-label {
+      color: var(--color-brand);
+      text-decoration: none;
+      opacity: 1;
+    }
+  }
+}
+
+#pst-collapse-sidebar-button {
+  &:focus:not(:focus-visible) {
+    outline: none;
+  }
+
+  &:focus-visible {
+    outline: max(3px, 0.1875rem) solid var(--color-brand);
+    outline-offset: 2px;
+  }
+}

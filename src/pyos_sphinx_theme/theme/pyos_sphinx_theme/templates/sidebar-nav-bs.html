@@ -1,0 +1,45 @@
+{#- Override of PyData's sidebar-nav-bs.html.
+    - The title is a small "In this section" label (the same
+      .pyos-docs-nav__label as the guide label in the white docs bar)
+      instead of "Section Navigation".
+    - The section's own page is the first item of the page list, as
+      "Overview" with a house icon, the same size as its child pages.
+      The white docs bar already names the section, so the sidebar does
+      not repeat it.
+    The toctree call is PyData's own; the Overview item is spliced into
+    the start of its list so screen readers hear one list. -#}
+{% set show_nav_level = meta['html_theme.show_nav_level'] if (meta is defined and meta is not none and 'html_theme.show_nav_level' in meta) else theme_show_nav_level %}
+{%- if parents %}
+  {%- set section_title = parents[0].title %}
+  {%- set section_link = parents[0].link %}
+  {%- set on_section_page = false %}
+{%- else %}
+  {%- set section_title = title %}
+  {%- set section_link = pathto(pagename) %}
+  {%- set on_section_page = true %}
+{%- endif %}
+{%- set overview_item -%}
+<li class="toctree-l1 pyos-sidenav__overview{% if on_section_page %} current active{% endif %}"><a class="reference internal" href="{{ section_link }}"{% if on_section_page %} aria-current="page"{% endif %}><i class="fa-solid fa-house" aria-hidden="true"></i>{{ _("Overview") }}</a></li>
+{%- endset %}
+{%- set toctree_html = generate_toctree_html(
+      "sidebar",
+      show_nav_level=show_nav_level | int,
+      maxdepth=theme_navigation_depth | int,
+      collapse=theme_collapse_navigation | tobool,
+      includehidden=theme_sidebar_includehidden | tobool,
+      titles_only=True
+    ) | string | trim %}{#- PyData returns a BeautifulSoup object -#}
+<nav class="bd-docs-nav bd-links pyos-sidenav"
+     aria-label="{{ section_title | striptags }} pages">
+  <p class="bd-links__title pyos-docs-nav__label" role="heading" aria-level="1">{{ _("In this section") }}</p>
+  <div class="bd-toc-item navbar-nav">
+    {#- PyData's list opens with <ul class="nav bd-sidenav"> (plus
+        "current" on child pages): put Overview right after that tag. -#}
+    {%- if toctree_html.startswith("<ul") and "bd-sidenav" in toctree_html.split(">", 1)[0] %}
+    {%- set list_parts = toctree_html.split(">", 1) %}
+    {{- list_parts[0] }}>{{ overview_item }}{{ list_parts[1] }}
+    {%- else %}
+    <ul class="nav bd-sidenav">{{ overview_item }}</ul>
+    {%- endif %}
+  </div>
+</nav>
