@@ -1,3 +1,9 @@
+/* Previous / next page links under the article: give them room so they
+ * don't crowd the end of the page content. */
+.prev-next-footer {
+  margin-top: 8rem;
+}
+
 /* Brand-purple footer to match the Hugo site footer. */
 
 .bd-footer {

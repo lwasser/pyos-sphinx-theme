@@ -120,10 +120,11 @@ If `npm audit` still reports issues after updating `sass`, pin patched
 transitive versions with an `overrides` block in `package.json`, then run
 `npm install` again.
 
-## More maintenance guides
+
 
 ```{toctree}
 :maxdepth: 1
+:hidden: true
 
 develop/github-actions
 ```

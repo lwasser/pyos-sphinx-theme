@@ -404,6 +404,17 @@
   text-transform: uppercase;
   letter-spacing: 0.025em;
   white-space: nowrap;
+  text-decoration: none;
+
+  &:hover {
+    color: var(--color-brand);
+  }
+
+  &:focus-visible {
+    outline: max(3px, 0.1875rem) solid var(--color-brand);
+    outline-offset: 2px;
+    box-shadow: none;
+  }
 }
 
 /* Drawer: separate the docs sections from the site nav above them */

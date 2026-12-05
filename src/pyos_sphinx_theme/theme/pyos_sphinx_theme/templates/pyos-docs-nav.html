@@ -10,17 +10,20 @@
 #}
 {#- Optional label naming this guide (theme option `pyos_docs_label`, e.g.
     "Packaging guide"). Written in sentence case, shown in caps by CSS.
-    It is also the nav's accessible name; the visible copy is
-    aria-hidden so screen readers don't hear it twice. (This template is
-    included more than once per page, so no id / aria-labelledby.) #}
+    It is also the nav's accessible name, and links to this guide's home
+    page. (This template is included more than once per page, so no
+    id / aria-labelledby.) #}
 {%- set docs_label = theme_pyos_docs_label or "" %}
 <nav class="pyos-docs-nav" aria-label="{{ (docs_label or project) | e }}">
   {%- if docs_label %}
-  <span class="pyos-docs-nav__label" aria-hidden="true">{{ docs_label | e }}</span>
+  <a class="pyos-docs-nav__label" href="{{ pathto(root_doc) }}">{{ docs_label | e }}</a>
   {%- endif %}
   <ul class="bd-navbar-elements navbar-nav">
     {#- PyData lists only the root toctree's children, not the root page.
-        The logo goes to pyopensci.org, so link this site's home here. #}
+        The logo goes to pyopensci.org, so this site's home needs a link
+        here. The guide label above is that link when it is set; without
+        one, add a "Home" item instead. #}
+    {%- if not docs_label %}
     {%- set is_home = pagename == root_doc %}
     <li class="nav-item pst-header-nav-item{% if is_home %} current active{% endif %}">
       <a class="nav-link nav-internal" href="{{ pathto(root_doc) }}"
@@ -28,6 +31,7 @@
         {{ (theme_pyos_docs_home_label or _("Home")) | e }}
       </a>
     </li>
+    {%- endif %}
     {{ generate_header_nav_html(n_links_before_dropdown=theme_header_links_before_dropdown, dropdown_text=theme_header_dropdown_text) }}
   </ul>
 </nav>
