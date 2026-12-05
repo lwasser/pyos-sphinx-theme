@@ -53,6 +53,15 @@
 
   /* h1/h2 color, used by base/_typography.scss */
   --pyos-heading-color: var(--color-brand);
+
+  /* Sticky header heights (components/_navbar.scss). The purple header is
+   * PyData's header height + .bd-header__inner padding + bottom border.
+   * The white docs bar is desktop only, so it adds to the offset only
+   * at that breakpoint. Sidebars and jump-link scrolling use the offset
+   * so neither ends up under the header. */
+  --pyos-header-height: calc(var(--pst-header-height) + 1.05rem + 1px);
+  --pyos-docs-bar-height: 3.5rem;
+  --pyos-header-offset: var(--pyos-header-height);
 }
 
 /*

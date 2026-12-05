@@ -307,14 +307,20 @@
   background-color: var(--color-surface);
   border-bottom: 1px solid var(--color-border);
 
-  /* Same breakpoint where PyData swaps the header for the drawer */
+  /* Same breakpoint where PyData swaps the header for the drawer.
+   * Sticks under the purple header, below it in the stacking order so
+   * the header's dropdowns still open over it. */
   @media (min-width: $breakpoint-md-lg) {
     display: block;
+    position: sticky;
+    top: var(--pyos-header-height);
+    z-index: 1020;
   }
 
   .pyos-docs-bar__inner {
     display: flex;
     align-items: center;
+    min-height: var(--pyos-docs-bar-height);
     justify-content: space-between;
     gap: 1rem;
     padding-inline: 1rem; /* lines up with .bd-header__inner */
@@ -392,6 +398,27 @@
         }
       }
     }
+  }
+}
+
+/* Keep content clear of the sticky header (and, on desktop, the docs
+ * bar): jump-link targets and the sticky sidebars start below them.
+ * PyData's own offsets assume a 4rem header with no docs bar. */
+:root {
+  scroll-padding-top: calc(var(--pyos-header-offset) + 1rem);
+
+  @media (min-width: $breakpoint-md-lg) {
+    --pyos-header-offset: calc(
+      var(--pyos-header-height) + var(--pyos-docs-bar-height) + 1px
+    );
+  }
+}
+
+@media (min-width: $breakpoint-md-lg) {
+  .bd-sidebar-primary,
+  .bd-sidebar-secondary {
+    top: calc(var(--pyos-header-offset) + 1rem);
+    max-height: calc(100vh - var(--pyos-header-offset) - 1rem);
   }
 }
 
